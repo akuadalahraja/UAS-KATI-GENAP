@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="./assets/icons/nm.png" type="image/x-icon">
+    <link rel="stylesheet" href="./dist/css/style.css">
+    <title>Transaksi</title>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Input Pesanan</h1>
+        <form id="orderForm">
+            <div class="form-group">
+                <label for="customerName">Nama Pelanggan:</label>
+                <input type="text" id="customerName" name="customerName" required>
+            </div>
+            <div class="form-group">
+                <label for="product">Produk:</label>
+                <select id="product" name="product" required>
+                    <option value="">Pilih Produk</option>
+                    <option value="Headset">Headset</option>
+                    <option value="Keyboard">Keyboard</option>
+                    <option value="Mouse">Mouse</option>
+                    <option value="Monitor">Monitor</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="quantity">Jumlah:</label>
+                <input type="number" id="quantity" name="quantity" min="1" required>
+            </div>
+            <button type="submit">Kirim Pesanan</button>
+        </form>
+
+        <div id="orderSummary" style="display:none;">
+            <h2>Ringkasan Pesanan</h2>
+            <p><strong>Nama Pelanggan:</strong> <span id="summaryCustomerName"></span></p>
+            <p><strong>Produk:</strong> <span id="summaryProduct"></span></p>
+            <p><strong>Jumlah:</strong> <span id="summaryQuantity"></span></p>
+            <p><strong>Total Harga:</strong> <span id="summaryTotalPrice"></span></p>
+        </div>
+
+        <a href="index.html">Kembali ke Beranda</a>
+    </div>
+
+    <script>
+        const prices = {
+            "Headset": 50,
+            "Keyboard": 30,
+            "Mouse": 20,
+            "Monitor": 100
+        };
+
+        document.getElementById('orderForm').addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            const customerName = document.getElementById('customerName').value;
+            const product = document.getElementById('product').value;
+            const quantity = document.getElementById('quantity').value;
+
+            const totalPrice = prices[product] * quantity;
+
+            document.getElementById('summaryCustomerName').innerText = customerName;
+            document.getElementById('summaryProduct').innerText = product;
+            document.getElementById('summaryQuantity').innerText = quantity;
+            document.getElementById('summaryTotalPrice').innerText = '$' + totalPrice;
+
+            document.getElementById('orderSummary').style.display = 'block';
+        });
+    </script>
+</body>
+
+</html>
